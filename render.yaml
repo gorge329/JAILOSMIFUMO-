@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: jailosmifumo-payments
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: jailosmifumo-payments-db
+          property: connectionString
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PAYMENT_NUMBER
+        value: "0765438439"
+      - key: CORS_ORIGINS
+        value: "*"
+databases:
+  - name: jailosmifumo-payments-db
+    plan: free
